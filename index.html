@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+DIREÇÃO
+Assunto e leitor: site de Luca Neves (dados e IA, Niterói). Quem tem 30 segundos e quem quer testar.
+Regime: palco na abertura e em "Como eu trabalho"; leitura calma no resto. As demonstrações seguem regra de bancada: nada se mexe em repouso.
+Referência: carta náutica 1501 da Marinha, Baía de Guanabara: terra amarela, raso azul, anotação em magenta, moldura graduada em minutos.
+Paleta: água #E3EFF3 · raso #B4D6E2 · terra #EFD98F · tinta #14262F · magenta #A3125B (só o que importa agora) · bruma #48626E
+Tipografia: Encode Sans com eixo de largura · Newsreader itálica, só para nota escrita sobre a carta.
+Composição: a forma do estado decide a abertura. O nome ocupa o vazio a noroeste, a nota fica no mar, a sudeste.
+Momento autoral: os 5.030 locais de votação chegam como arquivo e montam o mapa; adiante, os mesmos pontos mostram o método de trabalho.
+Motion: a montagem do mapa uma vez, a rolagem em "Como eu trabalho" e resposta a clique. Com movimento reduzido, nada viaja.
+Recusado: título à esquerda com ilustração ao lado; grade de cartões iguais; projeto mostrado só como imagem.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luca Neves, analista de dados e IA</title>
+<meta name="description" content="Analista de dados, automação e IA aplicada em Niterói, RJ. Mentat, aplicativo para trabalhar com agentes de IA, e projetos com dados públicos que funcionam dentro da página.">
+<link rel="canonical" href="https://luca-neves.github.io/">
+<meta property="og:type" content="profile"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://luca-neves.github.io/">
+<meta property="og:title" content="Luca Neves, analista de dados e IA"><meta property="og:description" content="Mentat, aplicativo para trabalhar com agentes de IA, e projetos com dados públicos que funcionam dentro da página.">
+<meta property="og:image" content="https://luca-neves.github.io/img/cartao.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E3EFF3"><link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/EncodeSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luca Neves","jobTitle":"Analista de dados","url":"https://luca-neves.github.io/","address":{"@type":"PostalAddress","addressLocality":"Niterói","addressRegion":"RJ","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/in/luca-neves","https://github.com/luca-neves"]}</script>
+</head>
+<body>
+<a class="pular" href="#mentat">Pular para os projetos</a>
+<header id="topo"><a class="marca" href="#inicio">Luca Neves</a>
+  <nav aria-label="Seções"><a href="#mentat">Projetos</a><a href="#metodo" class="some">Como trabalho</a><a href="#agentes" class="some">Skills de IA</a><a href="#skills" class="some">Competências</a><a href="#trajetoria" class="some">Trajetória</a><a href="#contato">Contato</a></nav></header>
+
+<main>
+<section id="inicio">
+  <canvas id="carta" role="img" aria-label="Mapa do estado do Rio com um ponto para cada um dos 5.030 locais de votação de 2026"></canvas>
+  <div class="abre">
+    <h1>Luca Neves</h1>
+    <p class="papel">Analista de dados, automação e IA aplicada</p>
+    <p>Cuido dos dados do e-commerce de uma rede de supermercados no Rio. Automatizo a coleta, faço as análises, monto os painéis da operação e aplico IA para aumentar a produtividade.</p>
+    <div class="botoes"><a class="bt cheio" href="#mentat">Ver projetos</a><a class="bt" href="curriculo.pdf" download="Curriculo-Luca-Neves.pdf">Baixar currículo</a></div>
+  </div>
+  <p class="nota mar" id="notaCarta">Cada ponto é um local de votação do Rio em 2026.<br><span id="lugar">Escolha uma cidade no mapa.</span></p>
+</section>
+
+<section id="mentat" aria-labelledby="tituloMentat">
+  <div class="sobre">
+    <div><h2 id="tituloMentat">Mentat</h2><p class="chamada">Aplicativo de Windows para trabalhar com vários agentes de IA ao mesmo tempo.</p></div>
+    <div><p>Com muitas sessões abertas, eu perdia tempo procurando qual delas esperava por mim. No Mentat, Claude Code, Codex e Gemini rodam nos terminais oficiais, e a tela mostra o que cada sessão pediu, mudou, testou e gastou.</p>
+      <p class="ficha">Electron, TypeScript, React, xterm.js, Playwright. As telas usam projetos fictícios.</p></div>
+  </div>
+  <div class="opcoes" role="group" aria-label="Tela do Mentat" id="telasMentat"></div>
+  <button id="telaMentat" data-img><img src="img/mentat-mesa.webp" srcset="img/mentat-mesa-m.webp 1200w, img/mentat-mesa.webp 2400w" sizes="92vw" width="2400" height="1500" loading="lazy" alt="Mesa do Mentat: sessões à esquerda, terminal no centro e a entrega à direita"></button>
+  <p id="legendaMentat" aria-live="polite"></p>
+</section>
+
+<section id="projetos" class="papelaria">
+  <div class="abertura"><h2>Três projetos para usar aqui mesmo</h2><p>Os números vêm das bases dos projetos, e a conta roda no seu navegador.</p></div>
+
+  <article class="projeto" id="previsao">
+    <div class="texto">
+      <h3>Previsão de reposição</h3>
+      <p class="chamada">Quanto comprar quando faltar e sobrar custam diferente.</p>
+      <p>Prever a média não diz quanto pedir. O modelo devolve uma faixa de demanda para cada dia, e o custo de cada erro escolhe o ponto da faixa.</p>
+      <p>Comparei com a regra mais comum, repetir a média das últimas semanas, e o custo de falta e sobra caiu. Os custos por unidade são premissa minha, porque a base traz só unidades vendidas.</p>
+      <p class="links"><a href="https://luca-neves.github.io/previsao-reposicao/">Abrir o painel completo</a><a href="https://github.com/luca-neves/previsao-reposicao">Ver o código</a></p>
+      <p class="ficha">Python, LightGBM, DuckDB. Vendas públicas da Corporación Favorita, 54 lojas no Equador.</p>
+    </div>
+    <div class="demo" id="demoPrevisao">
+      <div class="controles"><div class="opcoes" role="group" aria-label="Seção da loja" id="secoes"></div></div>
+      <label class="regua"><span id="rotuloRazao"></span><input type="range" id="razao" min="1" max="10" step="0.1" value="1"></label>
+      <div class="grafico" id="grafPrevisao"></div>
+      <p class="chaves"><span><i class="k faixa"></i>faixa prevista</span><span><i class="k pedido"></i>pedido</span><span><i class="k real"></i>venda real</span><span><i class="k faltou"></i>faltou</span><span><i class="k sobrou"></i>sobrou</span></p>
+      <p class="leitura" id="lerPrevisao" aria-live="polite"></p>
+    </div>
+  </article>
+
+  <article class="projeto inverso" id="radar">
+    <div class="texto">
+      <h3>Radar de Ciberataques</h3>
+      <p class="chamada">O que o Brasil notificou ao CERT.br, mês a mês, desde 2019.</p>
+      <p>As notificações cresceram em 2026, e a maior parte da alta vem da negação de serviço, o ataque que derruba um site por excesso de acessos. Troque o tipo e compare os anos.</p>
+      <p>A notificação é voluntária. A série mostra o que foi relatado, e o projeto separa isso de ataque confirmado.</p>
+      <p class="links"><a href="https://luca-neves.github.io/radar-ciberataques/">Abrir o painel completo</a><a href="https://github.com/luca-neves/radar-ciberataques">Ver o código</a></p>
+      <p class="ficha">Python, DuckDB, Pydantic, React, TypeScript. Dados do CERT.br e da CISA.</p>
+    </div>
+    <div class="demo" id="demoRadar">
+      <div class="controles"><div class="opcoes" role="group" aria-label="Tipo de incidente" id="tipos"></div></div>
+      <div class="grafico" id="grafRadar"></div>
+      <p class="leitura" id="lerRadar" aria-live="polite"></p>
+    </div>
+  </article>
+
+  <article class="projeto" id="atlas">
+    <div class="texto">
+      <h3>Atlas Eleitoral RJ</h3>
+      <p class="chamada">A eleição de 2026 no Rio, do estado até a escola em que se vota.</p>
+      <p>O TSE publica o voto por seção, sem mapa. O projeto soma as seções, liga cada local ao endereço e ao município do IBGE e publica tudo num site sem servidor.</p>
+      <p>Escolha uma cidade para ver os locais de votação e o resultado do segundo turno.</p>
+      <p class="links"><a href="https://luca-neves.github.io/mapa-eleicoes-rj-2026/">Abrir o mapa completo</a><a href="https://github.com/luca-neves/mapa-eleicoes-rj-2026">Ver o código</a></p>
+      <p class="ficha">Python, DuckDB, Pydantic, React, MapLibre. Dados abertos do TSE e do IBGE.</p>
+    </div>
+    <div class="demo" id="demoAtlas">
+      <div class="controles"><label class="campo">Cidade <select id="cidade"></select></label><div class="opcoes" role="group" aria-label="Atalhos de cidade" id="atalhos"></div></div>
+      <div class="cidade"><div class="grafico" id="grafCidade"></div><dl id="numCidade" aria-live="polite"></dl></div>
+    </div>
+  </article>
+</section>
+
+<section id="agentes" class="papelaria">
+  <div class="abertura"><h2>Skills para agentes de IA</h2><p>Uma skill é uma pasta com instruções e scripts que o agente segue num tipo de tarefa. Nestas eu escrevi como gosto que o trabalho seja feito e conferido. São abertas, para qualquer pessoa instalar.</p></div>
+  <div class="oficio">
+    <article>
+      <button data-img class="mostra"><img src="img/skill-front.webp" srcset="img/skill-front-m.webp 1200w, img/skill-front.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Página que explica um computador por dentro, com o gabinete em 3D e a lateral aberta em círculo mostrando as peças"></button>
+      <h3>Front autoral</h3>
+      <p>Direção de arte antes do código e conferência da página pronta, no computador e no celular. O exemplo desmonta um computador em 3D e explica cada peça.</p>
+      <div class="instala"><code>npx skills add <span>luca-neves/front-autoral</span></code><button type="button" data-copiar>Copiar</button></div>
+      <p class="links"><a href="https://github.com/luca-neves/front-autoral">Código no GitHub</a></p>
+    </article>
+    <article>
+      <button data-img class="mostra"><img src="img/skill-deck.webp" srcset="img/skill-deck-m.webp 1200w, img/skill-deck.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Slide de faturamento por mês gerado pela skill, com dados fictícios"></button>
+      <h3>Apresentação executiva</h3>
+      <p>Monta os slides a partir dos dados e refaz cada número por um segundo caminho. Se a tela não bate com a conta, o deck é reprovado. Dados fictícios.</p>
+      <div class="instala"><code>npx skills add <span>luca-neves/apresentacao-deck</span></code><button type="button" data-copiar>Copiar</button></div>
+      <p class="links"><a href="https://github.com/luca-neves/apresentacao-deck">Código no GitHub</a></p>
+    </article>
+    <article>
+      <button type="button" class="mostra" id="tocar" aria-label="Ouvir a vinheta de 12 segundos"><span id="ondas"></span><span class="acao"><b id="estadoSom">Ouvir</b><span id="tempoSom">12 s</span></span></button><audio id="vinheta" src="som/vinheta.mp3" preload="none"></audio>
+      <h3>Som autoral</h3>
+      <p>Efeitos e música de fundo criados em código, sem arquivo de terceiros, com o volume medido no fim. Esta vinheta saiu inteira dos scripts.</p>
+      <div class="instala"><code>npx skills add <span>luca-neves/som-autoral</span></code><button type="button" data-copiar>Copiar</button></div>
+      <p class="links"><a href="https://github.com/luca-neves/som-autoral">Código no GitHub</a></p>
+    </article>
+    <article>
+      <div class="mostra contas"><table><thead><tr><th scope="col">Métrica</th><th scope="col">Conta errada</th><th scope="col">Conta certa</th></tr></thead><tbody>
+        <tr><th scope="row">Pedidos<span>erro: somar por departamento</span></th><td>111.321</td><td>23.157</td></tr>
+        <tr><th scope="row">Dias até a recompra<span>erro: juntar os intervalos de todos</span></th><td>8</td><td>12</td></tr>
+        <tr><th scope="row">Ticket médio<span>erro: média das médias por loja</span></th><td>R$ 411</td><td>R$ 484</td></tr>
+      </tbody></table></div>
+      <h3>Análise de <span class="junto">e-commerce</span> de varejo</h3>
+      <p>As regras que evitam número errado em <span class="junto">e-commerce</span> de supermercado, com uma lista de conferência antes de mandar para a diretoria. Base fictícia.</p>
+      <div class="instala"><code>npx skills add <span>luca-neves/varejo-ecommerce-analytics</span></code><button type="button" data-copiar>Copiar</button></div>
+      <p class="links"><a href="https://github.com/luca-neves/varejo-ecommerce-analytics">Código no GitHub</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="outros" class="papelaria">
+  <div class="abertura"><h2>Outros projetos</h2><p>O código destes é privado. Mostro por dentro numa conversa.</p></div>
+  <div class="galeria">
+    <figure><button data-img><img src="img/pergunte.webp" srcset="img/pergunte-m.webp 1200w, img/pergunte.webp 2400w" sizes="(max-width:900px) 92vw, 62vw" width="2400" height="1500" loading="lazy" alt="Pergunte ao Atlas respondendo quantos deputados cada partido elegeu, com a consulta SQL ao lado"></button><figcaption><h3>Pergunte ao Atlas</h3><p>Pergunta em português sobre a eleição e resposta com a consulta SQL à vista. Comparei modelos de IA numa prova com gabarito.</p><p class="ficha">DuckDB, avaliação de LLM, TypeScript</p></figcaption></figure>
+    <figure><button data-img><img src="img/falco.webp" srcset="img/falco-m.webp 1200w, img/falco.webp 2400w" sizes="(max-width:900px) 92vw, 62vw" width="2400" height="1500" loading="lazy" alt="Painel do Falco com a árvore de metas"></button><figcaption><h3>Falco</h3><p>Gestão de metas em que cada plano de ação mostra quanto da perda recupera, em reais. Empresa fictícia.</p><p class="ficha">TypeScript, React, Playwright</p></figcaption></figure>
+    <figure><button data-img><img src="img/petshop.webp" srcset="img/petshop-m.webp 1200w, img/petshop.webp 2400w" sizes="(max-width:900px) 92vw, 62vw" width="2400" height="1500" loading="lazy" alt="Agenda da Bicho e Cia com os boxes de banho e tosa"></button><figcaption><h3>Bicho &amp; Cia</h3><p>A agenda de banho e tosa de todas as lojas numa tela só. Quando um atendimento atrasa, os seguintes já mostram a nova hora. Dados de exemplo.</p><p class="ficha">Python, DuckDB, React</p></figcaption></figure>
+    <figure><button data-img><img src="img/vertice.webp" srcset="img/vertice-m.webp 1200w, img/vertice.webp 2400w" sizes="(max-width:900px) 92vw, 62vw" width="2400" height="1500" loading="lazy" alt="Painel da Vértice com margem e horas por projeto"></button><figcaption><h3>Vértice</h3><p>Margem e prazo de uma consultoria. Os registros com erro são separados antes do painel, e o modelo sai pronto para Power BI. Dados fictícios.</p><p class="ficha">Python, Pydantic, SQL, DAX</p></figcaption></figure>
+    <figure><button data-img><img src="img/cross.webp" srcset="img/cross-m.webp 1200w, img/cross.webp 2400w" sizes="(max-width:900px) 92vw, 62vw" width="2400" height="1500" loading="lazy" alt="Gráficos do estudo Oferta na espera: efeito por subgrupo e modelo de uplift"></button><figcaption><h3>Oferta na espera</h3><p>O que oferecer a quem espera o pedido do mercado. A tese sai de pedidos reais do Instacart e vem com o teste A/B desenhado.</p><p class="ficha">SQL, statsmodels, experimento</p></figcaption></figure>
+  </div>
+</section>
+
+<section id="metodo" aria-label="Como eu trabalho">
+  <div id="palco"><canvas id="viagem" role="img" aria-label="Os mesmos locais de votação, reorganizados a cada etapa do texto"></canvas></div>
+  <div class="etapas">
+    <div class="etapa"><div><h2>Como eu trabalho</h2><p>O dado chega como arquivo, na ordem em que alguém o gravou. Busco em API, export, ERP ou site e guardo o original intacto.</p><p class="prova">No Grupo Alvorada, as rotinas leem os exports dos marketplaces, do Qlik e do ERP.</p></div></div>
+    <div class="etapa"><div><h2>Modelar</h2><p>Os mesmos pontos, agrupados pelos 92 municípios. Aqui entram tipo, chave, regra de negócio e a conferência contra a fonte.</p><p class="prova">Cada análise minha sai com um teste que reprova quando planto um erro.</p></div></div>
+    <div class="etapa"><div><h2>Analisar</h2><p>Empilhados por tamanho, eles mostram a forma do problema: <span id="mediana"></span></p><p class="prova">Na Previsão de reposição, a faixa importa mais que a média.</p></div></div>
+    <div class="etapa"><div><h2>Decidir</h2><p>Se só houvesse equipe para parte dos locais, por onde começar? Pelos maiores. Escolha o tamanho da equipe.</p>
+      <label class="regua"><span id="rotuloEquipe"></span><input type="range" id="equipe" min="1" max="50" value="10"></label><p class="prova" id="decisao" aria-live="polite"></p></div></div>
+  </div>
+</section>
+
+<section id="skills" class="papelaria">
+  <div class="abertura"><h2>Competências e onde usei cada uma</h2><div class="opcoes" role="group" aria-label="Área" id="areas"></div></div>
+  <div class="rola"><table id="matriz"></table></div><div id="listaSkills"></div>
+</section>
+
+<section id="trajetoria" class="papelaria">
+  <div class="abertura"><h2>Trajetória</h2></div>
+  <div class="rota"><img src="img/luca.webp" width="760" height="950" loading="lazy" alt="Luca Neves no escritório, de camisa clara">
+    <ol>
+      <li><span class="nota">set. 2026 até hoje</span><div><h3>Analista de <span>E-commerce</span> Pleno</h3><p class="onde">Grupo Alvorada, rede Supermarket</p><p>Dados e automação do canal digital: iFood, WhatsApp, Mercado Livre e 99. Painéis, conciliação entre sistemas e análises para a operação, a controladoria e a diretoria comercial. IA aplicada para acelerar as rotinas e as análises.</p></div></li>
+      <li><span class="nota">jun. a set. 2026</span><div><h3>Analista de Performance</h3><p class="onde">InvestSmart XP</p><p>Apuração dos indicadores de metas, um módulo em Python que virou base das análises da área e o sistema web das reuniões de resultado. SQL no Redshift, Power BI com DAX e IA aplicada para ganhar produtividade.</p></div></li>
+      <li><span class="nota">2023 a 2024</span><div><h3>Proprietário</h3><p class="onde">Janela Bar</p><p>Fluxo de caixa, ficha técnica, custo e margem por item. O preço do cardápio saía dessa conta.</p></div></li>
+      <li><span class="nota">2019 a 2022</span><div><h3>Assistente administrativo</h3><p class="onde">COMTROL Soluções Ambientais</p><p>Relatórios comerciais e de compras, orçamento, estoque e conferência antes do faturamento.</p></div></li>
+      <li><span class="nota">Formação</span><div><h3>Engenharia de Software</h3><p class="onde">INFNET, conclusão prevista para 2029</p><p>Curso de multiagentes de IA para negócios no IBMEC.</p></div></li>
+    </ol></div>
+</section>
+</main>
+
+<footer id="contato"><h2>Contato</h2>
+  <ul class="contatos"><li><a href="mailto:lucanevesbr@gmail.com"><span>E-mail</span>lucanevesbr@gmail.com</a></li><li><a href="https://www.linkedin.com/in/luca-neves"><span>LinkedIn</span>linkedin.com/in/luca-neves</a></li><li><a href="https://github.com/luca-neves"><span>GitHub</span>github.com/luca-neves</a></li></ul>
+  <p class="fontes">Mapa: locais de votação do TSE em 2026 e malha municipal do IBGE. Notificações: CERT.br, coleta de 11/12/2026. Vendas: Corporación Favorita, 2 a 15/8/2017.</p></footer>
+
+<dialog id="ampliar" aria-label="Imagem ampliada"><button id="fechar">Fechar</button><img alt=""></dialog>
+<script defer src="dados/RJ.js"></script><script defer src="dados/PREVISAO.js"></script><script defer src="dados/CERTBR.js"></script><script defer src="dados/som.js"></script>
+<script defer src="demos.js"></script><script defer src="carta.js"></script>
+</body>
+</html>
