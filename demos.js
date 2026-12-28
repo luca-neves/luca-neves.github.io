@@ -96,23 +96,26 @@ $("#cidade").onchange = e => abrirCidade(+e.target.value);
 marcarAtalho = opcoes("#atalhos", ATALHOS.map(n => n.replace(" dos Goytacazes", "")), 0, i => abrirCidade(RJ.municipios.indexOf(ATALHOS[i])));
 
 // ---------- skills: onde cada uma foi usada ----------
-const ONDE = { alvorada: "Grupo Alvorada", xp: "InvestSmart XP", previsao: "Previsão", radar: "Radar", atlas: "Atlas Eleitoral", pergunte: "Pergunte ao Atlas", falco: "Falco", petshop: "Bicho & Cia", vertice: "Vértice", cross: "Oferta na espera", mentat: "Mentat" };
+const ONDE = { alvorada: "Grupo Alvorada", xp: "InvestSmart XP", previsao: "Previsão", radar: "Radar", atlas: "Atlas Eleitoral", pergunte: "Pergunte ao Atlas", falco: "Falco", petshop: "Bicho & Cia", vertice: "Vértice", cross: "Oferta na espera", internacoes: "Internações", torre: "Torre de entregas", mercado: "Supermercado", carga: "Carga elétrica", leis: "Projetos de lei", merenda: "Preço da merenda", mentat: "Mentat" };
 const SKILLS = [
-  ["Agentes de IA no trabalho", "Claude Code, Codex, Gemini", "alvorada xp mentat atlas pergunte previsao radar falco petshop vertice cross"],
-  ["Produto com IA", "avaliação de LLM, MCP", "pergunte mentat"],
-  ["SQL", "DuckDB, PostgreSQL, Redshift", "alvorada xp atlas pergunte previsao radar vertice petshop cross"],
-  ["Python", "pandas, NumPy", "alvorada xp atlas pergunte previsao radar vertice petshop cross"],
-  ["Painéis", "ECharts, Plotly, JavaScript", "alvorada xp atlas previsao radar vertice falco petshop"],
-  ["Power BI e DAX", "medidas, modelo estrela", "xp vertice"],
-  ["Modelagem e qualidade", "dimensional, Pydantic", "alvorada xp atlas previsao radar vertice cross"],
-  ["Estatística e teste A/B", "CUPED, bootstrap", "alvorada xp previsao vertice cross"],
-  ["Machine learning", "LightGBM, demanda", "alvorada previsao"],
-  ["APIs e coleta", "FastAPI, Microsoft Graph", "alvorada xp"],
+  ["Agentes de IA no trabalho", "Claude Code, Codex, Gemini", "alvorada xp mentat atlas pergunte previsao radar falco petshop vertice cross internacoes torre mercado carga leis merenda"],
+  ["Produto com IA", "avaliação de LLM, MCP", "pergunte mentat leis"],
+  ["SQL", "DuckDB, PostgreSQL, Redshift", "alvorada xp atlas pergunte previsao radar vertice petshop cross internacoes torre mercado leis merenda"],
+  ["Python", "pandas, NumPy", "alvorada xp atlas pergunte previsao radar vertice petshop cross internacoes torre mercado carga leis merenda"],
+  ["Painéis", "ECharts, Plotly, JavaScript", "alvorada xp atlas previsao radar vertice falco petshop internacoes torre mercado carga leis merenda"],
+  ["Power BI e DAX", "medidas, modelo estrela", "xp vertice internacoes"],
+  ["Databricks", "PySpark, painel e rotina como código", "torre"],
+  ["Modelagem e qualidade", "dimensional, dbt, Pydantic", "alvorada xp atlas previsao radar vertice cross internacoes torre carga leis merenda"],
+  ["Rotina orquestrada", "Dagster, Databricks Jobs", "torre merenda"],
+  ["Estatística e teste A/B", "CUPED, bootstrap", "alvorada xp previsao vertice cross carga leis"],
+  ["Machine learning", "LightGBM, PyTorch, previsão com faixa", "alvorada previsao carga leis"],
+  ["Modelo em operação", "FastAPI, Docker, vigilância", "carga"],
+  ["APIs e coleta", "FastAPI, Microsoft Graph", "alvorada xp carga leis merenda"],
   ["React e TypeScript", "Vite, Electron, MapLibre", "atlas pergunte radar falco petshop mentat"],
-  ["Testes automatizados", "pytest, Playwright", "alvorada atlas pergunte previsao radar vertice falco petshop mentat cross"],
+  ["Testes automatizados", "pytest, Playwright", "alvorada atlas pergunte previsao radar vertice falco petshop mentat cross internacoes torre mercado carga leis merenda"],
 ].map(([nome, det, em]) => ({ nome, det, em: em.split(" ") }));
-const AREAS = { "Todas": null, "Análise e BI": ["SQL", "Painéis", "Power BI e DAX", "Python", "Estatística e teste A/B"], "Ciência de dados": ["Machine learning", "Estatística e teste A/B", "Python", "SQL"],
-  "Engenharia de dados": ["Modelagem e qualidade", "SQL", "Python", "APIs e coleta", "Testes automatizados"], "IA aplicada": ["Agentes de IA no trabalho", "Produto com IA", "APIs e coleta", "Python", "React e TypeScript", "Testes automatizados"] };
+const AREAS = { "Todas": null, "Análise e BI": ["SQL", "Painéis", "Power BI e DAX", "Python", "Estatística e teste A/B"], "Ciência de dados": ["Machine learning", "Modelo em operação", "Estatística e teste A/B", "Python", "SQL"],
+  "Engenharia de dados": ["Modelagem e qualidade", "Databricks", "SQL", "Python", "APIs e coleta", "Testes automatizados"], "IA aplicada": ["Agentes de IA no trabalho", "Produto com IA", "APIs e coleta", "Python", "React e TypeScript", "Testes automatizados"] };
 function desenharSkills(v) {
   const alvo = Object.values(AREAS)[v], classe = s => !alvo ? "" : alvo.includes(s.nome) ? "dentro" : "fora";
   const linhas = alvo ? [...SKILLS].sort((a, b) => (alvo.indexOf(a.nome) + 99) % 99 - (alvo.indexOf(b.nome) + 99) % 99) : SKILLS;

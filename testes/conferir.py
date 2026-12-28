@@ -163,7 +163,7 @@ def contas():
         ok(g.locator("#cidade option:checked").inner_text() == "Macaé" and g.locator("#demoAtlas").evaluate("e => e.getBoundingClientRect().top < innerHeight && e.getBoundingClientRect().bottom > 0"), "clique no mapa leva à cidade")
         for i, v in enumerate(("Todas", "Análise e BI", "Ciência de dados")):
             g.locator("#areas button").nth(i).click()
-        ok(g.locator("#matriz tbody th").first.inner_text().startswith("Machine learning") and g.locator("#matriz tr.dentro").count() == 4, "filtro de vaga põe a skill certa em cima")
+        ok(g.locator("#matriz tbody th").first.inner_text().startswith("Machine learning") and g.locator("#matriz tr.dentro").count() == 5, "filtro de vaga põe a skill certa em cima")
         vistas = []
         for i in range(4):
             g.locator("#telasMentat button").nth(i).click()
@@ -171,7 +171,7 @@ def contas():
             vistas.append((g.locator("#telaMentat img").get_attribute("src"), g.inner_text("#legendaMentat")))
         ok(len(set(vistas)) == 4, "Mentat: quatro telas, cada uma com a sua legenda", vistas)
         cols = g.locator("#matriz thead th").count() - 1
-        ok(g.locator("#matriz tbody tr", has_text="Agentes de IA no trabalho").locator("i").count() == cols == 11, "IA marcada em todos os projetos e empregos")
+        ok(g.locator("#matriz tbody tr", has_text="Agentes de IA no trabalho").locator("i").count() == cols == 17, "IA marcada em todos os projetos e empregos")
         ok([a.get_attribute("href") for a in g.locator("#contato a").all()] == ["mailto:" + EMAIL, "https://www.linkedin.com/in/luca-neves", "https://github.com/luca-neves"] and "vaga" not in g.inner_text("#contato").lower(), "contato só com os meios de contato")
         repos = [c.inner_text().split("/")[-1] for c in g.locator("#agentes code").all()]
         ok(len(repos) == 4 and [x.get_attribute("href") for x in g.locator("#agentes .links a").all()] == ["https://github.com/luca-neves/" + r for r in repos], "skills: comando e link do mesmo repositório", repos)
@@ -181,6 +181,7 @@ def contas():
         andou = g.evaluate("[parseFloat(document.querySelector('#ondas').style.getPropertyValue('--p')), Math.abs(document.querySelector('#vinheta').duration - SOM.segundos)]")
         ok(g.inner_text("#estadoSom") == "Pausar" and 3 < andou[0] < 40 and andou[1] < .2, "vinheta toca e o desenho acompanha", andou)
         g.click("#tocar")
+        g.wait_for_timeout(300)   # o rótulo troca no evento de pausa, que chega depois do clique
         ok(g.evaluate("document.querySelector('#vinheta').paused") and g.inner_text("#estadoSom") == "Ouvir", "vinheta pausa")
         g.locator("#agentes [data-copiar]").first.click()
         g.wait_for_function("document.querySelector('#agentes [data-copiar]').textContent !== 'Copiar'")

@@ -98,7 +98,7 @@ nav{display:flex;gap:30px}
 .galeria button{all:unset;display:block;cursor:zoom-in;border:1px solid var(--fio);width:100%;box-sizing:border-box}
 .galeria button:hover{border-color:var(--tinta)}
 .galeria button:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
-.galeria img{width:100%;height:auto;aspect-ratio:16/10}
+.galeria img{width:100%;height:auto;aspect-ratio:16/10}#paineis img{aspect-ratio:auto}
 .oficio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px clamp(32px,4vw,72px)}
 .oficio h3{font-size:26px;font-weight:740;margin-top:20px}
 .oficio article>p{margin-top:8px;max-width:38em}
@@ -153,7 +153,7 @@ dialog button{position:sticky;top:0;float:right;min-height:44px;padding:0 18px;b
 #matriz thead th:not(:first-child)>span{writing-mode:vertical-rl;transform:rotate(180deg);margin:auto;display:block;max-height:140px;line-height:1.15}
 #matriz tbody th{text-align:left;padding:11px 24px 11px 0;font-weight:680;font-stretch:108%;font-size:19px;white-space:nowrap}
 #matriz tbody th span{font-weight:400;font-stretch:100%;font-size:15px;color:var(--bruma);margin-left:12px}
-#matriz td{text-align:center;width:5.4%}
+#matriz td{text-align:center;width:4.1%}
 #matriz td i{display:inline-block;width:14px;height:14px;background:var(--tinta)}
 #matriz .fora{opacity:.28}
 #matriz .dentro i{background:var(--mag)}
