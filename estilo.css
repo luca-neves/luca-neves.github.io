@@ -135,6 +135,9 @@ nav{display:flex;gap:30px}
 .contas tbody th{font-weight:680;line-height:1.3}.contas tbody th span{display:block;font-weight:400;font-size:15px;color:var(--bruma)}
 .contas td{font-size:clamp(19px,1.7vw,30px);font-weight:720;white-space:nowrap}
 .contas td:nth-child(2){color:var(--bruma);font-weight:400}
+.larga{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,4vw,72px);align-items:center}.larga h3{margin-top:0}.larga p{margin-top:8px;max-width:38em}
+.alarme caption{text-align:left;padding-bottom:8px;font-size:15px;color:var(--bruma)}.alarme td{width:27%}
+.alarme td i{display:block;height:6px;margin:0 0 6px auto;background:var(--bruma)}.alarme td:nth-child(3) i{background:var(--mag)}
 .junto{white-space:nowrap}.instala code span{display:inline-block}
 .instala{display:flex;margin-top:16px;border:1px solid var(--fio);border-radius:3px;max-width:38em}
 .instala code{flex:1;min-width:0;padding:11px 14px;font:15px/1.4 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
@@ -204,7 +207,7 @@ footer .fontes{font-size:15px;margin-top:72px;max-width:none}
   #lugar{display:block}.mar br{display:none}
   .papelaria{padding-top:72px;padding-bottom:72px}
   .abertura{margin-bottom:32px}
-  .projeto,.inverso,.cidade,.galeria,.oficio,.rota{grid-template-columns:minmax(0,1fr)}
+  .projeto,.inverso,.cidade,.galeria,.oficio,.larga,.rota{grid-template-columns:minmax(0,1fr)}
   .projeto{gap:26px;padding:32px 0 56px}.inverso .texto{order:0}
   dialog{overflow:auto}dialog img{width:1150px;max-width:none}dialog button{left:0;float:none;width:100%;max-width:96vw}
   #mentat{padding:72px var(--borda) 60px}#mentat .sobre,.contatos{grid-template-columns:minmax(0,1fr)}#legendaMentat{font-size:18px;min-height:5.8em}

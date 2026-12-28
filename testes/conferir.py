@@ -179,7 +179,7 @@ def contas():
         ok(g.locator("#matriz tbody tr", has_text="Agentes de IA no trabalho").locator("i").count() == cols == 17, "IA marcada em todos os projetos e empregos")
         ok([a.get_attribute("href") for a in g.locator("#contato a").all()] == ["mailto:" + EMAIL, "https://www.linkedin.com/in/luca-neves", "https://github.com/luca-neves"] and "vaga" not in g.inner_text("#contato").lower(), "contato só com os meios de contato")
         repos = [c.inner_text().split("/")[-1] for c in g.locator("#agentes code").all()]
-        ok(len(repos) == 4 and [x.get_attribute("href") for x in g.locator("#agentes .links a").all()] == ["https://github.com/luca-neves/" + r for r in repos], "skills: comando e link do mesmo repositório", repos)
+        ok(len(repos) == 5 and [x.get_attribute("href") for x in g.locator("#agentes .links a").all()] == ["https://github.com/luca-neves/" + r for r in repos], "skills: comando e link do mesmo repositório", repos)
         ok(g.evaluate("SOM.volume.length === 150 && SOM.segundos === 12 && document.querySelectorAll('#ondas .tocado rect').length === 150"), "vinheta: desenho do som completo")
         g.click("#tocar")
         g.wait_for_function("document.querySelector('#vinheta').currentTime > .6", timeout=8000)
