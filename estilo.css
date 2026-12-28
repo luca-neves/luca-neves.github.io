@@ -98,7 +98,7 @@ nav{display:flex;gap:30px}
 .galeria button{all:unset;display:block;cursor:zoom-in;border:1px solid var(--fio);width:100%;box-sizing:border-box}
 .galeria button:hover{border-color:var(--tinta)}
 .galeria button:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
-.galeria img{width:100%;height:auto;aspect-ratio:16/10}#paineis img{aspect-ratio:auto}
+.galeria img{width:100%;height:auto}section:not(#paineis)>.galeria img{aspect-ratio:16/10}
 .oficio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px clamp(32px,4vw,72px)}
 .oficio h3{font-size:26px;font-weight:740;margin-top:20px}
 .oficio article>p{margin-top:8px;max-width:38em}
@@ -106,6 +106,19 @@ nav{display:flex;gap:30px}
 .mostra:hover{border-color:var(--tinta)}
 .mostra:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
 .mostra img{width:100%;height:100%;object-fit:cover}
+.vivo{position:relative;overflow:hidden;background:#14181A}
+.vivo video,.vivo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vivo video{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+#maquina,#desmonte{cursor:pointer}#raio{position:absolute;inset:0;cursor:none;touch-action:pan-y;--x:50%;--y:50%}
+#raio:focus-visible{outline:3px solid var(--mag);outline-offset:-3px}
+#raio .dentro{clip-path:circle(var(--r) at var(--x) var(--y))}
+#raio i{position:absolute;left:var(--x);top:var(--y);width:calc(2*var(--r));height:calc(2*var(--r));margin:calc(-1*var(--r)) 0 0 calc(-1*var(--r));box-sizing:border-box;border:2px solid #F0BE2C;border-radius:50%;pointer-events:none}
+#deck{cursor:zoom-in}
+#deck img{transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.3,0,.1,1),visibility 0s .5s}
+#deck img.foi{transform:translateX(-100%)}
+#deck img.agora{transform:none;visibility:visible;transition-delay:0s}
+.comando{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:12px}
+.pausa{min-height:44px;min-width:92px;padding:0 14px;border:0;background:none;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pausa:hover{color:var(--mag)}
 #tocar{background:var(--agua);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.2vw,36px)}
 #ondas{flex:1;min-height:0;position:relative}
 #ondas svg{position:absolute;inset:0;width:100%;height:100%}

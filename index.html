@@ -8,7 +8,7 @@ Paleta: água #E3EFF3 · raso #B4D6E2 · terra #EFD98F · tinta #14262F · magen
 Tipografia: Encode Sans com eixo de largura · Newsreader itálica, só para nota escrita sobre a carta.
 Composição: a forma do estado decide a abertura. O nome ocupa o vazio a noroeste, a nota fica no mar, a sudeste.
 Momento autoral: os 5.030 locais de votação chegam como arquivo e montam o mapa; adiante, os mesmos pontos mostram o método de trabalho.
-Motion: a montagem do mapa uma vez, a rolagem em "Como eu trabalho" e resposta a clique. Com movimento reduzido, nada viaja.
+Motion: a montagem do mapa uma vez, a rolagem em "Como eu trabalho" e resposta a clique. Nas skills, o vídeo do computador e os slides passam sozinhos só enquanto estão na tela, com botão de pausar (Operador, 28/12/2026). Com movimento reduzido, nada viaja sem clique.
 Recusado: título à esquerda com ilustração ao lado; grade de cartões iguais; projeto mostrado só como imagem.
 -->
 <html lang="pt-BR">
@@ -120,14 +120,24 @@ Recusado: título à esquerda com ilustração ao lado; grade de cartões iguais
   <div class="abertura"><h2>Skills para agentes de IA</h2><p>Uma skill é uma pasta com instruções e scripts que o agente segue num tipo de tarefa. Nestas eu escrevi como gosto que o trabalho seja feito e conferido. São abertas, para qualquer pessoa instalar.</p></div>
   <div class="oficio">
     <article>
-      <button data-img class="mostra"><img src="img/skill-front.webp" srcset="img/skill-front-m.webp 1200w, img/skill-front.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Página que explica um computador por dentro, com o gabinete em 3D e a lateral aberta em círculo mostrando as peças"></button>
+      <div class="mostra vivo" id="maquina">
+        <video id="desmonte" src="video/computador.mp4" poster="img/pc-video.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Um computador em 3D se abre, as onze peças saem uma por uma, vão para a mesa e voltam para o lugar"></video>
+        <div id="raio" tabindex="0" role="img" aria-label="Gabinete fechado com uma lente que mostra as peças por dentro. Mova com o mouse, o dedo ou as setas do teclado." hidden><img src="img/pc-fechado.webp" width="1600" height="900" loading="lazy" alt=""><img src="img/pc-aberto.webp" class="dentro" width="1600" height="900" loading="lazy" alt=""><i></i></div>
+      </div>
+      <div class="comando"><div class="opcoes" role="group" aria-label="O que mostrar" id="modosMaquina"></div><button type="button" class="pausa" id="pausaMaquina">Pausar</button></div>
       <h3>Front autoral</h3>
-      <p>Direção de arte antes do código e conferência da página pronta, no computador e no celular. O exemplo desmonta um computador em 3D e explica cada peça.</p>
+      <p>Direção de arte antes do código e conferência da página pronta, no computador e no celular. O exemplo desmonta um computador em 3D e explica cada peça. No raio X, passe o mouse ou o dedo pela lateral.</p>
       <div class="instala"><code>npx skills add <span>luca-neves/front-autoral</span></code><button type="button" data-copiar>Copiar</button></div>
       <p class="links"><a href="https://github.com/luca-neves/front-autoral">Código no GitHub</a></p>
     </article>
     <article>
-      <button data-img class="mostra"><img src="img/skill-deck.webp" srcset="img/skill-deck-m.webp 1200w, img/skill-deck.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Slide de faturamento por mês gerado pela skill, com dados fictícios"></button>
+      <button data-img class="mostra vivo" id="deck">
+        <img src="img/deck-1.webp" srcset="img/deck-1-m.webp 1200w, img/deck-1.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Capa da apresentação de novembro, com faturamento de R$ 224,9 mil, 1.611 pedidos e R$ 2,02 milhões no ano">
+        <img src="img/deck-2.webp" srcset="img/deck-2-m.webp 1200w, img/deck-2.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Slide de faturamento por mês, com novembro como o maior mês do ano">
+        <img src="img/deck-3.webp" srcset="img/deck-3-m.webp 1200w, img/deck-3.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Slide de cancelamento contra a meta de 3%: novembro ficou em 2,6% e três dos últimos seis meses passaram da meta">
+        <img src="img/deck-4.webp" srcset="img/deck-4-m.webp 1200w, img/deck-4.webp 2400w" sizes="(max-width:900px) 92vw, 46vw" width="2400" height="1350" loading="lazy" alt="Slide final, com a origem de cada número">
+      </button>
+      <div class="comando"><div class="opcoes" role="group" aria-label="Slide" id="slides"></div><button type="button" class="pausa" id="pausaDeck">Pausar</button></div>
       <h3>Apresentação executiva</h3>
       <p>Monta os slides a partir dos dados e refaz cada número por um segundo caminho. Se a tela não bate com a conta, o deck é reprovado. Dados fictícios.</p>
       <div class="instala"><code>npx skills add <span>luca-neves/apresentacao-deck</span></code><button type="button" data-copiar>Copiar</button></div>

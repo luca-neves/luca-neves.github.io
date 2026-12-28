@@ -202,6 +202,58 @@ def contas():
         return links
 
 
+def vivos(reduzido):
+    """Skills que passam sozinhas: só na tela, com pausa, e paradas quando a pessoa pede menos movimento."""
+    r = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel="chrome")
+        g = b.new_page(viewport={"width": 1707, "height": 930}, reduced_motion="reduce" if reduzido else "no-preference")
+        servir(g)
+        g.goto(URL)
+        g.wait_for_selector("#slides button")
+        g.wait_for_timeout(600)
+        slide, tempo = "document.querySelector('#slides [aria-pressed=true]').textContent", "document.querySelector('#desmonte').currentTime"
+        alt = "document.querySelector('#agentes').getBoundingClientRect().top + scrollY"
+        r.append((g.evaluate("document.querySelector('#desmonte').networkState") != 2 and g.evaluate(tempo) == 0, "vídeo não baixa nem toca fora da tela"))
+        antes = g.evaluate(alt)
+        g.evaluate("document.querySelectorAll('#paineis img').forEach(i => i.loading = 'eager')")
+        g.wait_for_function("[...document.querySelectorAll('#paineis img')].every(i => i.naturalWidth)", timeout=20000)
+        r.append((abs(g.evaluate(alt) - antes) < 2, "painéis reservam a altura antes de carregar"))
+        g.evaluate("document.querySelector('#maquina').scrollIntoView({block: 'center', behavior: 'instant'})")
+        if reduzido:
+            g.wait_for_timeout(4800)
+            r.append((g.evaluate(tempo) == 0 and g.evaluate(slide) == "1" and g.inner_text("#pausaMaquina") == g.inner_text("#pausaDeck") == "Rodar", "movimento reduzido: nada passa sem clique"))
+            g.click("#pausaMaquina")
+            g.wait_for_function(tempo + " > .3", timeout=15000)
+            r.append((g.inner_text("#pausaMaquina") == "Pausar", "movimento reduzido: o botão roda o vídeo"))
+        else:
+            g.wait_for_function(tempo + " > .5", timeout=15000)
+            g.wait_for_function(slide + " === '2'", timeout=6000)
+            r.append((True, "vídeo e slides passam sozinhos na tela"))
+            g.click("#pausaMaquina")
+            t0 = g.evaluate(tempo)
+            g.click("#slides button:nth-child(4)")
+            g.wait_for_timeout(4800)
+            visiveis = g.evaluate("[...document.querySelectorAll('#deck img')].filter(i => getComputedStyle(i).visibility === 'visible').map(i => i.getAttribute('src'))")
+            r.append((g.evaluate(tempo) == t0 and visiveis == ["img/deck-4.webp"] and g.inner_text("#pausaDeck") == "Rodar", f"pausar e escolher slide seguram {visiveis}"))
+            g.click("#deck")
+            r.append((g.evaluate("document.querySelector('#ampliar img').src").endswith("deck-4.webp"), "slide que amplia é o que está à vista"))
+            g.keyboard.press("Escape")
+            g.click("#pausaMaquina")
+            g.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+            g.wait_for_timeout(500)
+            r.append((g.evaluate("document.querySelector('#desmonte').paused"), "vídeo para ao sair da tela"))
+            g.evaluate("document.querySelector('#maquina').scrollIntoView({block: 'center', behavior: 'instant'})")
+        g.click("#modosMaquina button:nth-child(2)")
+        q = g.locator("#raio").bounding_box()
+        g.mouse.move(q["x"] + q["width"] * .62, q["y"] + q["height"] * .4)
+        g.wait_for_timeout(400)
+        onde = g.evaluate("(() => { const a = document.querySelector('#raio i').getBoundingClientRect(), m = document.querySelector('#raio').getBoundingClientRect(); return [(a.left + a.width / 2 - m.left) / m.width, (a.top + a.height / 2 - m.top) / m.height, a.height / m.height, getComputedStyle(document.querySelector('#raio .dentro')).clipPath]; })()")
+        r.append((abs(onde[0] - .62) < .01 and abs(onde[1] - .4) < .01 and abs(onde[2] - .47) < .02 and "62%" in onde[3] and "40%" in onde[3], f"raio X segue o ponteiro {onde}"))
+        b.close()
+    return [(c, f"{n} ({'reduzido' if reduzido else 'normal'})") for c, n in r]
+
+
 def link(u):
     r = subprocess.run(["curl", "-s", "-L", "-m", "25", "-o", os.devnull, "-w", "%{http_code}", "-A", "Mozilla/5.0", u], capture_output=True, text=True)
     return u, r.stdout
@@ -209,7 +261,11 @@ def link(u):
 
 with ThreadPoolExecutor(3) as ex:
     telas = [ex.submit(layout, t) for t in ((1920, 1080), (1440, 900), (1366, 768), (1024, 768), (390, 844), (360, 740))]
+    passam = [ex.submit(vivos, x) for x in (False, True)]
     links = contas()
+    for v in passam:
+        for certo, nome in v.result():
+            ok(certo, nome)
     for t in telas:
         tam, ruins, erros, fonte, imgs = t.result()
         ok(not ruins, f"layout {tam}", ruins[:5])

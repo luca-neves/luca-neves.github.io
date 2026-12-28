@@ -140,6 +140,55 @@ function mostrarTela(i) {
 opcoes("#telasMentat", TELAS.map(t => t[0]), 0, mostrarTela);
 mostrarTela(0);
 
+// ---------- skills para agentes: o que passa sozinho ----------
+const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Anda só enquanto está na tela e a pessoa não pausou. Com movimento reduzido, espera o clique em "Rodar". */
+function passaSozinho(quadro, botao, nome, anda, para) {
+  let quer = !semMovimento, vista = false;
+  const aplicar = () => { quer && vista ? anda() : para(); $(botao).textContent = quer ? "Pausar" : "Rodar"; $(botao).setAttribute("aria-label", `${quer ? "Pausar" : "Rodar"} ${nome}`); };
+  const querer = v => { quer = v; aplicar(); };
+  $(botao).onclick = () => querer(!quer);
+  new IntersectionObserver(e => { vista = e.at(-1).isIntersecting; aplicar(); }, { threshold: .4 }).observe($(quadro));
+  aplicar();
+  return { querer, trocar: () => querer(!quer), aplicar };
+}
+
+// O computador: vídeo da desmontagem ou raio X, em que a lente revela a foto do gabinete aberto
+const video = $("#desmonte"), raio = $("#raio"), lente = { x: .5, y: .5, dedo: false, pedido: 0 };
+let noRaio = false;
+function porLente(x, y) {
+  lente.x = Math.min(1, Math.max(0, x)); lente.y = Math.min(1, Math.max(0, y));
+  raio.style.setProperty("--x", 100 * lente.x + "%"); raio.style.setProperty("--y", 100 * lente.y + "%");
+}
+function vagar(t) { // passeia pela lateral até a pessoa pegar a lente, e volta a passear quando ela solta
+  if (!lente.dedo) porLente(lente.x + (.47 + .13 * Math.cos(t / 1500) - lente.x) * .05, lente.y + (.5 + .24 * Math.sin(t / 1100) - lente.y) * .05);
+  lente.pedido = requestAnimationFrame(vagar);
+}
+const maquina = passaSozinho("#maquina", "#pausaMaquina", "o computador", () => {
+  cancelAnimationFrame(lente.pedido);
+  if (noRaio) { video.pause(); lente.pedido = requestAnimationFrame(vagar); }
+  else video.play().catch(e => { if (e.name === "NotAllowedError") maquina.querer(false); });  // economia de bateria no celular: fica a capa e o botão
+}, () => { cancelAnimationFrame(lente.pedido); video.pause(); });
+opcoes("#modosMaquina", ["Desmontagem", "Raio X"], 0, i => { noRaio = i === 1; raio.hidden = !noRaio; video.hidden = noRaio; maquina.aplicar(); });
+video.onclick = maquina.trocar;
+const medirLente = () => raio.style.setProperty("--r", .235 * $("#maquina").clientHeight + "px");
+new ResizeObserver(medirLente).observe($("#maquina"));
+raio.onpointermove = raio.onpointerdown = e => { const q = raio.getBoundingClientRect(); lente.dedo = true; porLente((e.clientX - q.left) / q.width, (e.clientY - q.top) / q.height); };
+raio.onpointerleave = raio.onpointercancel = () => { lente.dedo = false; };
+raio.onkeydown = e => {
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d) { e.preventDefault(); maquina.querer(false); porLente(lente.x + d[0] * .03, lente.y + d[1] * .05); }
+};
+
+// A apresentação: quatro slides
+const slides = [...document.querySelectorAll("#deck img")];
+let slide = 0, relogio = 0;
+function mostrarSlide(i) { slide = i; slides.forEach((s, k) => { s.classList.toggle("foi", k < i); s.classList.toggle("agora", k === i); }); marcarSlide(i); }
+const apresentacao = passaSozinho("#deck", "#pausaDeck", "a apresentação",
+  () => { clearInterval(relogio); relogio = setInterval(() => mostrarSlide((slide + 1) % slides.length), 4000); }, () => clearInterval(relogio));
+const marcarSlide = opcoes("#slides", slides.map((s, i) => i + 1), 0, i => { apresentacao.querer(false); mostrarSlide(i); });
+mostrarSlide(0);
+
 // ---------- skills para agentes: ouvir a vinheta e copiar o comando ----------
 const vinheta = $("#vinheta"), barras = cor => `<svg viewBox="0 0 ${SOM.volume.length} 100" preserveAspectRatio="none" fill="${cor}">${SOM.volume.map((v, i) => `<rect x="${i + .15}" y="${50 - Math.max(v, 2) / 2}" width=".7" height="${Math.max(v, 2)}"/>`).join("")}</svg>`;
 $("#ondas").innerHTML = barras(COR.tinta) + barras(COR.mag).replace("<svg", '<svg class="tocado"');
@@ -162,7 +211,7 @@ document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = async () => 
 
 // ---------- imagem ampliada ----------
 const caixa = $("#ampliar");
-document.querySelectorAll("[data-img]").forEach(b => b.onclick = () => { const i = b.querySelector("img"), g = caixa.querySelector("img"); g.srcset = ""; g.src = i.src; g.alt = i.alt; caixa.showModal(); });
+document.querySelectorAll("[data-img]").forEach(b => b.onclick = () => { const i = b.querySelector("img.agora") || b.querySelector("img"), g = caixa.querySelector("img"); g.srcset = ""; g.src = i.src; g.alt = i.alt; caixa.showModal(); });
 $("#fechar").onclick = () => caixa.close();
 caixa.onclick = e => { if (e.target === caixa) caixa.close(); };
 
