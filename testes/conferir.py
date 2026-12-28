@@ -4,6 +4,7 @@ Refaz por fora as contas das demonstrações, mede o layout em cinco tamanhos e 
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -196,7 +197,7 @@ def contas():
 
 
 def link(u):
-    r = subprocess.run(["curl", "-s", "-L", "-m", "25", "-o", "NUL", "-w", "%{http_code}", "-A", "Mozilla/5.0", u], capture_output=True, text=True)
+    r = subprocess.run(["curl", "-s", "-L", "-m", "25", "-o", os.devnull, "-w", "%{http_code}", "-A", "Mozilla/5.0", u], capture_output=True, text=True)
     return u, r.stdout
 
 
