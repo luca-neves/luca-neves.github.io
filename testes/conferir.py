@@ -68,6 +68,11 @@ def layout(tam):
         g.goto(URL)
         g.wait_for_selector("#grafCidade circle")
         g.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
+        try:   # pela internet a imagem demora mais que no disco; a que não chegar em 20 s é acusada abaixo
+            g.wait_for_function("[...document.images].every(i => i.closest('dialog') || i.naturalWidth)", timeout=20000)
+        except Exception as e:
+            if type(e).__name__ != 'TimeoutError':
+                raise
         g.wait_for_timeout(500)
         ruins = g.evaluate(MEDIR)
         for i in range(7):
